@@ -2,39 +2,39 @@
 
 ## Overview
 
-Designed and analyzed a latch-based pipelined 16-bit Carry Lookahead Adder (CLA) using Cadence Virtuoso, with the objective of demonstrating time borrowing across pipeline stages and comparing latch-based and flip-flop-based pipelining.
+Designed and analyzed a latch-based pipelined 16-bit Carry Lookahead Adder (CLA) using Cadence Virtuoso, focusing on time borrowing, timing behavior, and latency comparison with a flip-flop-based pipeline.
 
-## Design Approach
+## Key Features
 
-- Designed a 4-bit Carry Lookahead Adder at the transistor/gate level.
-- Cascaded four 4-bit CLA blocks to construct the 16-bit CLA.
-- Implemented transmission-gate latches between pipeline stages.
-- Used two-phase non-overlapping clocks (Φ1 and Φ2) for latch-based pipelining.
-- Developed a flip-flop-based pipeline as a reference architecture.
-- Performed transient simulations and timing analysis in Cadence Virtuoso.
+- Designed a 4-bit Carry Lookahead Adder and extended it to a 16-bit CLA.
+- Implemented latch-based and flip-flop-based pipelined architectures.
+- Used transmission-gate latches with two-phase non-overlapping clocks (Φ1 and Φ2).
+- Demonstrated time borrowing across pipeline stages.
+- Performed transient simulations and functional verification using Cadence Virtuoso.
+- Compared latch-based and flip-flop-based pipelines for timing behavior and output latency.
 
-## Time Borrowing
+## Design Flow
 
-The latch-based architecture allows controlled transparency during clock phases, enabling a slower pipeline stage to borrow available timing slack from an adjacent stage.
-
-## Verification
-
-Both latch-based and flip-flop-based architectures were functionally verified using multiple input combinations, including carry propagation and carry-in test cases.
-
-## Results
-
-The latch-based pipeline demonstrated earlier effective output availability and improved tolerance to stage delay variations compared with the flip-flop-based pipeline.
+4-bit CLA → 16-bit CLA → Pipeline Storage Elements → Two-Phase Clocking → Transient Simulation → Timing Analysis → Latch vs Flip-Flop Comparison
 
 ## Tools
 
 - Cadence Virtuoso
-- Transistor-level CMOS design
-- Transient simulation
-- Timing analysis
+- CMOS Transistor-Level Design
+- Transient Simulation
+- Timing Analysis
+
+## Verification
+
+The latch-based and flip-flop-based architectures were verified using multiple functional test cases covering different operand combinations and carry-in conditions.
 
 ## Repository Contents
 
-- `docs/project_report.pdf` – Detailed project report
-- `docs/circuit_design.pdf` – Circuit schematics, symbols and testbenches
-- `docs/latch_functionality.pdf` – Latch-based functional verification
-- `docs/flipflop_functionality.pdf` – Flip-flop-based functional verification
+- `Circuits.pdf` – Circuit schematics, symbols, testbenches, 4-bit CLA and 16-bit CLA architectures
+- `Functionality test_FF.pdf` – Functional verification and waveforms for the flip-flop-based pipeline
+- `Functionality_test_Latch.pdf` – Functional verification and waveforms for the latch-based pipeline
+- `github_Report.pdf` – Detailed project report
+
+## Outcome
+
+The project demonstrates the use of latch-based pipelining and time borrowing to improve timing robustness and reduce effective output latency compared with conventional flip-flop-based pipelining.
